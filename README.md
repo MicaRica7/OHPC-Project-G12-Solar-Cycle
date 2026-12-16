@@ -10,22 +10,24 @@ Optimisation of the Volobuev (2009) sunspot model for solar cycles [Solar cycle 
 
 ## Project Overview
 
-This project fits a mathematical model to historical sunspot observations (approximately 40,000 data points) by optimising 30 parameters (T0, Ts, Td for each of 10 solar cycles). The planned implementation includes:
+This project fits a mathematical model to historical sunspot observations (40,670 data points) by optimising 30 parameters (T0, Ts, Td for each of 10 solar cycles). The planned implementation includes:
 
 - **Task 1:** Hyperparameter grid search ([25 combinations – to be confirmed])
 - **Task 2:** Model calibration ([16 independent runs – to be confirmed])
 - **Task 3:** Linear regression analysis (Ts vs Td correlation)
 - **Performance benchmarks:** [Numba optimisation – to be confirmed] and parallel scaling
 
-The Simulated Annealing algorithm is implemented independently in Python without relying on an existing Simulated Annealing library.
+The Simulated Annealing algorithm will be implemented independently in Python without relying on an existing Simulated Annealing library.
 
-**Project Status:** In development.
+**Project Status:** Initial project setup completed on the feature branch – scientific implementation pending.
 
 **Documentation Note:** Information enclosed in square brackets represents preliminary decisions, unverified configurations, or results that must be confirmed or updated during project development.
 
 ## Project Structure
 
-[Proposed repository structure and filenames – to be confirmed during implementation]
+The following structure represents the planned final project organisation. The initial directory structure has been created. Files and directories will be implemented and populated progressively throughout the project.
+
+[Remaining filenames and implementation details – to be confirmed during implementation]
 
 ```text
 OHPC-Project-G12-Solar-Cycle/
@@ -73,18 +75,31 @@ OHPC-Project-G12-Solar-Cycle/
 | Property | Value |
 |---|---|
 | Dataset | `data_Team12.csv` |
+| Dataset location | `data/data_Team12.csv` |
 | Number of solar cycles | 10 |
 | Solar cycle numbers | [To be identified] |
 | Observation period | [Start year – End year] |
-| Number of observations | [Exact number to be verified] |
+| Number of observations | 40,670 |
+| Number of columns | 2 |
+| File format | CSV |
+| Delimiter | Comma |
 | Temporal resolution | Daily |
-| Data variables | [Column names and units to be verified] |
+| Data variables | `Time`, `SN` |
 | Missing values | [To be investigated] |
 | Data preprocessing | [To be determined] |
 
+**Data variables:**
+
+| Column | Description |
+|---|---|
+| `Time` | Time expressed in decimal years |
+| `SN` | Sunspot number |
+
+The original Team 12 dataset is stored unchanged in the `data/` directory. A detailed data quality assessment and exploratory data analysis will be performed before model implementation.
+
 ## Setup
 
-[The following setup commands are preliminary and must be verified on the current HPC cluster.]
+[The following HPC setup commands are preliminary and must be verified on the current HPC cluster.]
 
 ### 0. Make Micromamba Available
 
@@ -96,19 +111,40 @@ export PATH=/cfs/earth/scratch/shared/adls-ohpc/bin:$PATH
 
 ### 1. Clone Repository
 
+The project repository is private. Access is restricted to authorised users. GitHub authentication is required when cloning the repository on the HPC cluster.
+
 ```bash
 cd /cfs/earth/scratch/$USER
 git clone https://github.com/MicaRica7/OHPC-Project-G12-Solar-Cycle.git
 cd OHPC-Project-G12-Solar-Cycle
 ```
 
+[GitHub authentication method on the HPC cluster – to be configured and verified]
+
 ### 2. Create and Activate Environment
 
-**Environment name:** [solar_sa – to be confirmed]
+**Environment name:** `solar_sa`
 
-**Python version:** [To be determined]
+**Python version:** 3.13
 
-**Dependencies:** [To be specified in environment.yml]
+**Package channel:** `conda-forge`
+
+**Dependencies:** Defined in `environment.yml`.
+
+| Library | Purpose |
+|---|---|
+| NumPy | Numerical computations and array operations |
+| Pandas | Data loading and processing |
+| Matplotlib | Visualisation and plotting |
+| SciPy | Scientific computations and statistical analysis |
+| Numba | Performance optimisation |
+| Scikit-learn | Machine learning and regression |
+| Jupyter | Exploratory data analysis |
+| Pytest | Automated testing |
+
+The shared environment is intended to provide a consistent software configuration across local development machines and the HPC cluster.
+
+Python 3.13 has been selected as the initial Python version. Compatibility with the HPC cluster and the required dependencies will be verified during environment installation and testing. The environment configuration may be adjusted if compatibility issues arise.
 
 ```bash
 micromamba create -f environment.yml
@@ -122,7 +158,7 @@ micromamba activate solar_sa
 mkdir -p results/task1/logs results/task1/runs
 mkdir -p results/task2/logs results/task2/runs
 mkdir -p results/task3
-mkdir -p results/scaling
+mkdir -p results/scaling/logs
 mkdir -p results/analysis
 mkdir -p results/benchmark
 ```
@@ -512,7 +548,9 @@ cat results/taskX/logs/slurm_<JOBID>_<TASKID>.err
 
 ### Environment in SLURM Scripts
 
-[Micromamba path and environment name – to be verified]
+**Environment name:** `solar_sa`
+
+[Micromamba path and environment activation on the HPC cluster – to be verified]
 
 ```bash
 export PATH=/cfs/earth/scratch/shared/adls-ohpc/bin:$PATH
@@ -542,6 +580,59 @@ After completing the full pipeline, the following outputs are expected.
 | `results/scaling/wall_time_vs_cores.png` | Parallel scaling plot |
 | `results/scaling/speedup_vs_cores.png` | Speedup analysis |
 | `results/scaling/scaling_summary.csv` | Speedup and efficiency table |
+
+## Project Progress
+
+### Project Setup
+
+- [x] GitHub repository created
+- [x] Team members invited
+- [x] Private repository configured
+- [x] Local repository cloned
+- [x] Initial feature branch created
+- [x] Initial directory structure created
+- [x] Project-specific `.gitignore` configured
+- [x] Shared Conda environment defined
+- [x] Python 3.13 selected
+- [x] Original Team 12 dataset added
+- [x] Initial dataset structure and observation count verified
+- [x] Python code directory prepared
+- [x] Initial README updated
+- [ ] Initial setup merged into the main branch
+
+### HPC Setup
+
+- [ ] HPC cluster access verified
+- [ ] GitHub authentication configured on the HPC cluster
+- [ ] Repository cloned on the HPC cluster
+- [ ] Micromamba availability verified
+- [ ] Shared environment installed
+- [ ] Python and dependency compatibility verified
+- [ ] SLURM configuration tested
+
+### Scientific Implementation
+
+- [ ] Exploratory data analysis
+- [ ] Data quality assessment
+- [ ] Identification of assigned solar cycles
+- [ ] Solar cycle model implementation
+- [ ] Loss function implementation
+- [ ] Initial parameter estimation
+- [ ] Simulated Annealing implementation
+- [ ] Function and module testing
+- [ ] Task 1: Hyperparameter optimisation
+- [ ] Task 2: Model calibration
+- [ ] Task 3: Linear regression
+
+### Performance and Finalisation
+
+- [ ] Baseline performance benchmarking
+- [ ] Computational performance optimisation
+- [ ] Optimised performance benchmarking
+- [ ] Parallel scaling analysis
+- [ ] Scientific interpretation of results
+- [ ] Final documentation
+- [ ] Final presentation
 
 ## Conclusions
 
