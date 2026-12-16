@@ -224,16 +224,15 @@ __marimo__/
 
 # OHPC project-specific exclusions
 
-# SLURM output and error files
-slurm-*.out
-slurm-*.err
-
-# HPC log files
-*.log
+# SLURM logs
 results/task1/logs/
 results/task2/logs/
+results/scaling/logs/
+*.out
+*.err
+*.log
 
-# Temporary optimisation runs
+# Individual run files (keep only final results)
 results/task1/runs/
 results/task2/runs/
 
@@ -245,5 +244,10 @@ results/task2/runs/
 .conda/
 .micromamba/
 
-# Local VS Code settings
+# IDE
 .vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
