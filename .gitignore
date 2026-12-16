@@ -221,3 +221,33 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# OHPC project-specific exclusions
+
+# SLURM logs
+results/task1/logs/
+results/task2/logs/
+results/scaling/logs/
+*.out
+*.err
+*.log
+
+# Individual run files (keep only final results)
+results/task1/runs/
+results/task2/runs/
+
+# Numba cache files
+*.nbc
+*.nbi
+
+# Local Conda and Micromamba environments
+.conda/
+.micromamba/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
