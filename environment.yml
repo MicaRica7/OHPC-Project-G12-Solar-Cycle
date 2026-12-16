@@ -1,0 +1,15 @@
+name: solar_sa
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.13.2
+  - numpy
+  - pandas
+  - matplotlib
+  - scipy
+  - numba
+  - scikit-learn
+  - jupyter
+  - pytest
