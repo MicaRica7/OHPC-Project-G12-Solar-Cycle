@@ -221,3 +221,29 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# OHPC project-specific exclusions
+
+# SLURM output and error files
+slurm-*.out
+slurm-*.err
+
+# HPC log files
+*.log
+results/task1/logs/
+results/task2/logs/
+
+# Temporary optimisation runs
+results/task1/runs/
+results/task2/runs/
+
+# Numba cache files
+*.nbc
+*.nbi
+
+# Local Conda and Micromamba environments
+.conda/
+.micromamba/
+
+# Local VS Code settings
+.vscode/
