@@ -1,0 +1,11 @@
+{
+  "host": "node022",
+  "platform": "Linux-4.18.0-553.200.1.el8_10.x86_64-x86_64-with-glibc2.28",
+  "slurm_job": "1564689",
+  "partition": "earth-3",
+  "allocated_cpus": "32",
+  "iterations_per_run": 5000,
+  "affinity_cpus": 32,
+  "independent_runs": 32,
+  "repeats": 3
+}
