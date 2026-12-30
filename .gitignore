@@ -251,3 +251,8 @@ results/task2/runs/
 # OS
 .DS_Store
 Thumbs.db
+
+
+# Local experiments and reproducibility tests
+results/local/
+results/reproduction/
