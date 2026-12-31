@@ -791,7 +791,8 @@ The computational experiments were performed using the LSFM Earth HPC infrastruc
 
 ## AI Declaration
 The following AI tools were used in this project:
-- Claude (Anthropic), 2026. https://www.anthropic.com/ : Coding assistance, debugging, improvement of writing, syntax and completeness checks.
+- Claude (Anthropic), 2026. https://www.anthropic.com/ : Coding assistance, debugging and implementation troubleshooting.
+- Chat GPT (OpenAI), 2026. https://chatgpt.com/ : Improvement of writing, syntax and completeness checks.
 - Copilot (Microsoft), 2026. https://copilot.microsoft.com/ : Writing assistance, help in structuring of the presentation.
 
 ## Authors
