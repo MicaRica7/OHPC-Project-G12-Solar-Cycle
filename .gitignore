@@ -256,3 +256,6 @@ Thumbs.db
 # Local experiments and reproducibility tests
 results/local/
 results/reproduction/
+
+# Automatically generated SLURM job directories
+/Slurm-[0-9]*/
