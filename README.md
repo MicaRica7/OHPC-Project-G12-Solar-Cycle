@@ -789,6 +789,11 @@ The initial repository structure and workflow documentation were adapted from th
 
 The computational experiments were performed using the LSFM Earth HPC infrastructure provided by ZHAW.
 
+## AI Declaration
+The following AI tools were used in this project:
+- Claude (Anthropic), 2026. https://www.anthropic.com/ : Coding assistance, debugging, improvement of writing, syntax and completeness checks.
+- Copilot (Microsoft), 2026. https://copilot.microsoft.com/ : Writing assistance, help in structuring of the presentation.
+
 ## Authors
 
 **Team 12**
