@@ -2,8 +2,8 @@
 
 Optimisation of the Volobuev (2009) sunspot model for solar cycles 6–15 using Simulated Annealing and High Performance Computing (HPC).
 
-**Institution:** Facility Management and Life Sciences (ZHAW)\
-**Study Programme:** Applied Digital Life Sciences (ADLS)\
+**Institution:** School of Life Sciences and Facility Management (ZHAW)\
+**Study Programme:** Applied Digital Life Sciences(ADLS)\
 **Module:** Optimisation and High Performance Computing (OHPC)\
 **Semester:** Fall Semester 2026\
 **Team:** 12
